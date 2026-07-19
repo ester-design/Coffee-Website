@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Heritage Brew &amp; Crumb | Artisanal Coffee &amp; Pastries</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=DM+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed-dim": "#bccbae",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#ded9d3",
+                    "secondary-fixed": "#ffdcc1",
+                    "on-primary-fixed-variant": "#5c403a",
+                    "error": "#ba1a1a",
+                    "surface-container": "#f2ede6",
+                    "surface-bright": "#fef9f2",
+                    "on-secondary-fixed": "#2e1500",
+                    "secondary": "#825428",
+                    "inverse-on-surface": "#f5f0e9",
+                    "tertiary-fixed": "#d8e8c8",
+                    "on-tertiary": "#ffffff",
+                    "secondary-container": "#febf8a",
+                    "background": "#fef9f2",
+                    "on-error-container": "#93000a",
+                    "primary-fixed": "#ffdad2",
+                    "on-background": "#1d1c17",
+                    "on-tertiary-fixed-variant": "#3d4b34",
+                    "outline-variant": "#d4c3bf",
+                    "secondary-fixed-dim": "#f8ba85",
+                    "primary": "#361f1a",
+                    "on-surface": "#1d1c17",
+                    "on-primary-container": "#c19c94",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#1c2814",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#794c21",
+                    "primary-fixed-dim": "#e5beb5",
+                    "on-primary-fixed": "#2b1611",
+                    "on-error": "#ffffff",
+                    "inverse-surface": "#32302c",
+                    "tertiary-container": "#313e28",
+                    "surface-container-highest": "#e7e2db",
+                    "surface-container-low": "#f8f3ec",
+                    "on-secondary-fixed-variant": "#673d13",
+                    "outline": "#827471",
+                    "surface-container-high": "#ece7e1",
+                    "on-tertiary-container": "#9aa98d",
+                    "surface": "#fef9f2",
+                    "surface-tint": "#755750",
+                    "on-surface-variant": "#504442",
+                    "inverse-primary": "#e5beb5",
+                    "primary-container": "#4e342e",
+                    "on-primary": "#ffffff",
+                    "surface-variant": "#e7e2db",
+                    "on-tertiary-fixed": "#131f0c",
+                    "caramel": "#C68E5D",
+                    "espresso": "#4E342E",
+                    "latte-tan": "#D7B899",
+                    "sage": "#A8B79A"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "gutter": "24px",
+                    "section-padding": "80px",
+                    "container-max": "1200px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Playfair Display"],
+                    "body-lg": ["DM Sans"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "display-lg": ["Playfair Display"],
+                    "body-md": ["DM Sans"],
+                    "headline-md": ["Playfair Display"],
+                    "label-caps": ["DM Sans"]
+            },
+            "fontSize": {
+                    "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "display-lg": ["56px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .dotted-leader::after {
+            content: "";
+            flex-grow: 1;
+            border-bottom: 2px dotted #D7B899;
+            margin: 0 12px;
+            margin-bottom: 5px;
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<!-- Top Navigation Bar -->
+<header class="docked full-width top-0 sticky z-50 glass-nav shadow-sm bg-surface/80">
+<div class="flex justify-between items-center w-full px-gutter py-4 max-w-container-max mx-auto">
+<div class="text-headline-sm font-headline-sm font-bold text-primary">Heritage Brew &amp; Crumb</div>
+<nav class="hidden md:flex items-center space-x-8">
+<a class="text-secondary border-b-2 border-secondary pb-1 font-label-caps text-label-caps" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-300 font-label-caps text-label-caps" href="#">Menu</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-300 font-label-caps text-label-caps" href="#">About</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-300 font-label-caps text-label-caps" href="#">Reviews</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors duration-300 font-label-caps text-label-caps" href="#">Contact</a>
+</nav>
+<button class="bg-caramel text-white px-6 py-2 rounded-full font-label-caps text-label-caps hover:bg-espresso transition-all active:scale-95">
+                Visit Us
+            </button>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative h-[85vh] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-1000 hover:scale-105" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCL4MLoeCslepaLpNLu2N3DsrKbg8_8vv7fu2ohXHCoSKxZtVCUKrmNWoY2QGPF08c5MpOJrR9-EKtRicxwin2EjIByVzfHSO0dWbcjLvYjmrSKSjYjO_TZ7SgmlrM7RE53fnxxaiQdwPw6wCyqziO1J6oo-DUnp02fDK4X0HGFBgJHOdYyXFQ57RwltTTT-0oKbQhkhuIbmqU-dK3EEj6icX7UWhhkYu3LWOa40GaghiTE6dWcKax4Ag')"></div>
+<div class="absolute inset-0 bg-black/40"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto px-gutter text-white">
+<div class="max-w-2xl reveal">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-6 leading-tight">
+                        Jeanna and Paul's Coffee. <br/>Made with Love.
+                    </h1>
+<p class="font-body-lg text-body-lg mb-10 text-white/90">
+                        Experience handcrafted coffee made from carefully selected beans, paired with freshly baked pastries prepared daily. Whether you're stopping by for your morning coffee or relaxing with friends, every visit feels like home.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-caramel text-white px-8 py-4 rounded-lg font-label-caps text-label-caps hover:bg-espresso transition-all text-center">
+                            View Menu
+                        </button>
+<button class="border-2 border-white text-white px-8 py-4 rounded-lg font-label-caps text-label-caps hover:bg-white hover:text-espresso transition-all text-center">
+                            Visit Us
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Highlights Section -->
+<section class="py-section-padding bg-surface-container-low">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Highlight 1 -->
+<div class="reveal flex items-start gap-4 p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined text-caramel text-4xl" data-icon="coffee">coffee</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Freshly Brewed Coffee Every Day</h3>
+<p class="text-on-surface-variant">Hand-roasted beans brewed to perfection every morning for the ultimate wake-up call.</p>
+</div>
+</div>
+<!-- Highlight 2 -->
+<div class="reveal flex items-start gap-4 p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow" style="transition-delay: 100ms;">
+<span class="material-symbols-outlined text-caramel text-4xl" data-icon="bakery_dining">bakery_dining</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Handmade Pastries Baked Fresh Daily</h3>
+<p class="text-on-surface-variant">Flaky croissants and golden muffins prepared by our artisanal bakers before dawn.</p>
+</div>
+</div>
+<!-- Highlight 3 -->
+<div class="reveal flex items-start gap-4 p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow" style="transition-delay: 200ms;">
+<span class="material-symbols-outlined text-caramel text-4xl" data-icon="chair">chair</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Comfortable Café Atmosphere</h3>
+<p class="text-on-surface-variant">A cozy nook designed for relaxation, creative work, or warm conversations.</p>
+</div>
+</div>
+<!-- Highlight 4 -->
+<div class="reveal flex items-start gap-4 p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow" style="transition-delay: 300ms;">
+<span class="material-symbols-outlined text-caramel text-4xl" data-icon="wifi">wifi</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Free Wi-Fi</h3>
+<p class="text-on-surface-variant">Stay connected while you recharge with high-speed internet throughout the café.</p>
+</div>
+</div>
+<!-- Highlight 5 -->
+<div class="reveal flex items-start gap-4 p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow" style="transition-delay: 400ms;">
+<span class="material-symbols-outlined text-caramel text-4xl" data-icon="groups">groups</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Friendly Staff</h3>
+<p class="text-on-surface-variant">Our baristas are coffee enthusiasts dedicated to making your day better.</p>
+</div>
+</div>
+<!-- Highlight 6 -->
+<div class="reveal flex items-start gap-4 p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow" style="transition-delay: 500ms;">
+<span class="material-symbols-outlined text-caramel text-4xl" data-icon="cognition">cognition</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-2">Premium Coffee Beans</h3>
+<p class="text-on-surface-variant">Sustainably sourced, single-origin beans for a rich and ethical cup.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Best Sellers Section -->
+<section class="py-section-padding bg-background">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-16 reveal">
+<span class="font-label-caps text-label-caps text-secondary mb-2 block">CROWD FAVORITES</span>
+<h2 class="font-headline-md text-headline-md text-primary">Best Sellers</h2>
+<div class="w-24 h-1 bg-caramel mx-auto mt-4 rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+<!-- Product 1 -->
+<div class="reveal group">
+<div class="overflow-hidden rounded-lg aspect-square mb-6">
+<img alt="Espresso" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIFTHrelIxCWK5GSJCrqRfuKtKedaPII90q2sXTmuopcWW-HCRlZ_HVcHOzywM2r7vU6fgGFGxQoapbNUfLqKiNIBbix1O5lJZpMnFs3hTnunKovEOy_w9nUdpicNaYWXUl9IGK8Fdd51ouYLvHI--2JUiGaXneSHVLZA2SCJ9ChBsibj9jX5K8R5qvDiQs7_stRPKAHttTP3wpOGMf0LIMP1r_8WL_faQVkO2qBltscSRXYIvPZL8Ng"/>
+</div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-sm text-headline-sm text-primary">Espresso</h3>
+<span class="text-secondary font-bold">$3.50</span>
+</div>
+<p class="text-on-surface-variant font-body-md">Bold and rich, a concentrated kick of pure coffee energy.</p>
+</div>
+<!-- Product 2 -->
+<div class="reveal group" style="transition-delay: 100ms;">
+<div class="overflow-hidden rounded-lg aspect-square mb-6">
+<img alt="Cappuccino" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDk7Pp1Ix4iF3o1zlp0HKDghn9DInDoGQrGY5EvQTexibnCISw6CA5cCwCnCVVAvb6KpkiRqGOP97LoDOC-LKb8CwcZZqRhfxlleXmslBnbWjf40skibJHgtueHmEECmB558VBhYjCtvUrNQcj5He2CL75l0x1sIKWrBnaHJH0hyHdEHI_29x_eg622_KpllWUj3Ya7ShVLrAsh0Ba32Wa-5uoxKH2qxjdroTQTM2QiWdWTX3cQoZdjJQ"/>
+</div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-sm text-headline-sm text-primary">Cappuccino</h3>
+<span class="text-secondary font-bold">$4.50</span>
+</div>
+<p class="text-on-surface-variant font-body-md">Silky foam atop intense espresso, perfectly balanced.</p>
+</div>
+<!-- Product 3 -->
+<div class="reveal group" style="transition-delay: 200ms;">
+<div class="overflow-hidden rounded-lg aspect-square mb-6 relative">
+<img alt="Latte" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL4MLoeCslepaLpNLu2N3DsrKbg8_8vv7fu2ohXHCoSKxZtVCUKrmNWoY2QGPF08c5MpOJrR9-EKtRicxwin2EjIByVzfHSO0dWbcjLvYjmrSKSjYjO_TZ7SgmlrM7RE53fnxxaiQdwPw6wCyqziO1J6oo-DUnp02fDK4X0HGFBgJHOdYyXFQ57RwltTTT-0oKbQhkhuIbmqU-dK3EEj6icX7UWhhkYu3LWOa40GaghiTE6dWcKax4Ag"/>
+<span class="absolute top-4 right-4 bg-sage text-white px-3 py-1 rounded font-label-caps text-label-caps">Signature</span>
+</div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-sm text-headline-sm text-primary">Latte</h3>
+<span class="text-secondary font-bold">$4.75</span>
+</div>
+<p class="text-on-surface-variant font-body-md">Creamy, smooth, and topped with delicate micro-foam art.</p>
+</div>
+<!-- Product 4 -->
+<div class="reveal group" style="transition-delay: 300ms;">
+<div class="overflow-hidden rounded-lg aspect-square mb-6">
+<img alt="Chocolate Croissant" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL5jdX7nzcuIiilmk67kWOMyaOPhGRMAp-45w9KXCV6lBVZIv_wecBV3zroV4ogKVozfT9B9CUxJ_QuXCbhw_c1dGeujdfBPt9wcQErMTNNzS2WeEVwKeV9HsVbGyrEjmbuvjBhi2rhIQL9LMF6DUrgXYBgOR-EGweulqwQl45Rxi3Bt3fNsXYdqRKbwbHWMfxA11GBnYqGpWkuSJWtu9G8AGAeSNs1sDFGmWjA7svXVsX8RssGXAGbg"/>
+</div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-sm text-headline-sm text-primary">Chocolate Croissant</h3>
+<span class="text-secondary font-bold">$4.25</span>
+</div>
+<p class="text-on-surface-variant font-body-md">Flaky, buttery layers with a decadent dark chocolate center.</p>
+</div>
+<!-- Product 5 -->
+<div class="reveal group" style="transition-delay: 400ms;">
+<div class="overflow-hidden rounded-lg aspect-square mb-6">
+<img alt="Blueberry Muffin" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaU1PAfxoU_dHeRRK2MYuUUGdfDbX5-a9DXAStrdYrg9Hu9noImrtoV1R4qvNeA1deWffLgt9Sm5NOEgRQoAXrjKseUejulfuiBqftMfYfQmdV4KP31rtT-hrkQR04aZqj0qXa8uzx8W2oJvvtOflH53bNABoG4KB3Bd4VeqfCrBC76yiSq92wywcSzHBCufUFXrfkhDQIWDS9_GNiQyvGMgn9tZeDRNwQifCdMt3RthXZIz0Dm66BkA"/>
+</div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-sm text-headline-sm text-primary">Blueberry Muffin</h3>
+<span class="text-secondary font-bold">$3.95</span>
+</div>
+<p class="text-on-surface-variant font-body-md">Soft, cake-like texture bursting with fresh summer berries.</p>
+</div>
+<!-- Product 6 -->
+<div class="reveal group" style="transition-delay: 500ms;">
+<div class="overflow-hidden rounded-lg aspect-square mb-6">
+<img alt="Cheesecake" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZRImekDILxJsv_Z5MqbbD2luLwyrrP2fSm7SZgm0lftTptUOey1ZkeFFxBmJFD0BpsU0Xw0vRd_WaVkZrIPc45Bg2JPX-VNDX2ugAP4SqjDtDICa5rPIvMX9JcrfHFd3U947ym0YSACtHNt4cizp5yl8SIM062tp0l-Ug9W4NhejnBGG4JiYmsARyrZ9fEnFqxfzlnUb6Aetpg2VXuvEz5qRKWbDNrlLWKpZEiS4kLgB4Xmr2Se0y6A"/>
+</div>
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-headline-sm text-headline-sm text-primary">Cheesecake</h3>
+<span class="text-secondary font-bold">$5.50</span>
+</div>
+<p class="text-on-surface-variant font-body-md">Rich and creamy New York style, finished with a tart berry glaze.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest">
+<div class="flex flex-col md:flex-row justify-between items-start gap-gutter px-gutter py-section-padding max-w-container-max mx-auto">
+<div class="max-w-xs">
+<div class="text-headline-md font-headline-md text-primary mb-4">Heritage Brew &amp; Crumb</div>
+<p class="text-on-surface-variant font-body-md mb-6">Crafting artisanal moments since 1994. Every cup tells a story of heritage and quality.</p>
+<div class="flex gap-4">
+<a class="text-primary hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">face_nod</span></a>
+<a class="text-primary hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">photo_camera</span></a>
+<a class="text-primary hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-12">
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-label-caps text-primary font-bold">Quick Links</span>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">Menu</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">About</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-label-caps text-primary font-bold">Legal</span>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors font-body-md" href="#">Terms of Service</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-label-caps text-label-caps text-primary font-bold">Location</span>
+<p class="text-on-surface-variant font-body-md">123 Artisans Way<br/>Brewerton, BT 5678</p>
+<p class="text-on-surface-variant font-body-md">Mon - Sun: 7am - 8pm</p>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-gutter py-8 border-t border-latte-tan/20 text-center md:text-left">
+<p class="text-on-surface-variant text-label-caps font-label-caps">© 2024 Heritage Brew &amp; Crumb. Artisanal Coffee &amp; Pastries.</p>
+</div>
+</footer>
+<script>
+        // Reveal animation on scroll
+        const reveals = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Initial check on load
+        window.addEventListener('load', revealOnScroll);
+
+        // Header scroll effect
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('bg-white', 'shadow-md');
+                header.classList.remove('bg-surface/80');
+            } else {
+                header.classList.remove('bg-white', 'shadow-md');
+                header.classList.add('bg-surface/80');
+            }
+        });
+    </script>
+</body></html>
